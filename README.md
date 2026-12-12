@@ -1,4 +1,7 @@
 # Your Session Has Expired: The One-Line Version That Hurts
+[![Competition](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e.svg)](https://make.fun/competitions/u-azazex-your-session-has-expired-the-one-line-6bbcc24e)
+[![Rank](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e/Junior-Coding-ID/session-expired-rent/rank.svg)](https://make.fun/competitions/u-azazex-your-session-has-expired-the-one-line-6bbcc24e)
+[![Reward](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e/Junior-Coding-ID/session-expired-rent/reward.svg)](https://make.fun/competitions/u-azazex-your-session-has-expired-the-one-line-6bbcc24e)
 
 > Your session expired while paying rent. The late fee still went through.
 
