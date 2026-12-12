@@ -1,31 +1,33 @@
-// Your Session Has Expired: The One-Line Version That Hurts
-// One line, maximum 199 characters. This entry is 72 characters.
-//
-// The joke is a small cruelty of timing: the system fails at the exact
-// moment money is leaving, then recovers just in time to punish the
-// failure it caused. The rent did not go through. The late fee did.
+// main.ts v2 — one-line entry builder (Node-only, node:fs)
+// Purpose: write the exact, final one-line entry to /output/entry.txt.
+// The entry text below is frozen; only the self-checks around it evolved
+// (v1: basic length gate -> v2: single-line, non-blank, and exact gates).
+// No trailing newline is written: the file must contain the entry and
+// nothing else, byte for byte.
 
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-const entry =
-  "Your session expired while paying rent. The late fee still went through.";
+const entry = "Your session expired while paying rent. The late fee still went through.";
 
-// Self-check: the gate is one non-blank line of 1-199 characters.
-// Fail loudly rather than write an entry that would be rejected.
+// --- Self-checks (fail loudly before writing anything) ---
+// 1) Non-blank: an empty or whitespace-only entry is never valid.
 if (entry.trim().length === 0) {
-  throw new Error("entry must not be blank");
+  throw new Error("entry is blank");
 }
+// 2) Single-line: the bounty asks for one line, so no CR/LF may sneak in.
+if (/[\r\n]/.test(entry)) {
+  throw new Error("entry must be a single line (no CR/LF)");
+}
+// 3) Exact length gate: 1-199 chars, and this frozen entry is exactly 72.
 if (entry.length < 1 || entry.length > 199) {
-  throw new Error(
-    `entry length ${entry.length} is outside the allowed range 1-199`,
-  );
+  throw new Error(`entry length ${entry.length} outside 1-199`);
 }
-if (entry.includes("\n") || entry.includes("\r")) {
-  throw new Error("entry must be exactly one line");
+if (entry.length !== 72) {
+  throw new Error(`entry length ${entry.length} !== expected 72`);
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry, "utf8");
-
-console.log(`wrote /output/entry.txt (${entry.length} chars)`);
-console.log(entry);
+const outPath = "/output/entry.txt";
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, entry, "utf8");
+console.log(`wrote ${entry.length} chars to ${outPath}`);
